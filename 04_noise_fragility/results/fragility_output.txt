@@ -1,0 +1,29 @@
+[1] Lemma 1 on random states: coefficient of d log2(1/d) in H((1-d) w + d s)
+    dim  4, rank  1:  measured 0.787892   predicted Tr(P_ker s) = 0.787901
+    dim  6, rank  3:  measured 0.536682   predicted Tr(P_ker s) = 0.536679
+    dim  8, rank  5:  measured 0.356393   predicted Tr(P_ker s) = 0.356391
+    dim 16, rank  6:  measured 0.645180   predicted Tr(P_ker s) = 0.645181
+    dim 16, rank 12:  measured 0.240030   predicted Tr(P_ker s) = 0.240026
+[2] paper
+    environment-side joint state: rank 6/16 (average input), ['6/8', '6/8'] (each x)
+    Bob's states: rank 4/4 (average), ['4/4', '4/4'] (each x)
+    kernel weights: average 0.625000, each x [0.25, 0.25]
+    kappa_E = 0.375000  (measured slope of I(X;E): 0.374992)
+    kappa_B = 0.000000
+    P(d) = P(0) + (kappa_B - kappa_E) d log2(1/d) + b d:  predicted -0.375000, measured -0.374993, b = -1.3573
+    private information P(0) = 0.021340; reaches zero at d* = 0.005062
+    smallest non-zero eigenvalue of the environment-side states for each x: 1.46e-01
+    effective slope of I(X;E), decade by decade: [1e-02,1e-03]: 0.376, [1e-03,1e-04]: 0.375, [1e-04,1e-05]: 0.375, [1e-05,1e-06]: 0.375, [1e-06,1e-07]: 0.375, [1e-07,1e-08]: 0.375, [1e-08,1e-09]: 0.375, [1e-09,1e-10]: 0.375
+    effective ranks (eigenvalues > 1e-05): average 6, each x [6, 6]; effective kappa_E = 0.375000
+[3] step2_optimum
+    environment-side joint state: rank 8/16 (average input), ['8/8', '8/8'] (each x)
+    Bob's states: rank 4/4 (average), ['4/4', '4/4'] (each x)
+    kernel weights: average 0.500000, each x [0.0, 0.0]
+    kappa_E = 0.500000  (measured slope of I(X;E): 0.499977)
+    kappa_B = 0.000000
+    P(d) = P(0) + (kappa_B - kappa_E) d log2(1/d) + b d:  predicted -0.500000, measured -0.499977, b = +0.9438
+    private information P(0) = 0.025945; reaches zero at d* = 0.006360
+    smallest non-zero eigenvalue of the environment-side states for each x: 2.33e-07
+    effective slope of I(X;E), decade by decade: [1e-02,1e-03]: 0.376, [1e-03,1e-04]: 0.377, [1e-04,1e-05]: 0.388, [1e-05,1e-06]: 0.437, [1e-06,1e-07]: 0.486, [1e-07,1e-08]: 0.498, [1e-08,1e-09]: 0.500, [1e-09,1e-10]: 0.500
+    effective ranks (eigenvalues > 1e-05): average 6, each x [6, 6]; effective kappa_E = 0.375000
+wrote results/fragility_results.json, results/sweep.csv, figures/fragility.png

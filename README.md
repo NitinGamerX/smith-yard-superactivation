@@ -56,6 +56,12 @@ smith-yard-superactivation/
 │   ├── keyshield.py, frontier_search.py, verify_best.py, make_figures.py
 │   ├── results/               <- certified channels and the frontier table
 │   └── figures/frontier.png
+├── 04_noise_fragility/        <- Step 3: why superactivation is fragile under noise
+│   ├── README.md
+│   ├── notes.md               <- Lemma 1, Theorem 3, the paper's channel
+│   ├── expansion.py, fragility_analysis.py
+│   ├── results/
+│   └── figures/fragility.png
 └── report/                    <- written reports
     ├── README.md
     ├── intermediate_report.tex
@@ -100,6 +106,7 @@ cd ../02_ppt_structure && python ppt_family_symbolic.py      # ~5 s
 | Is the example's PPT property robust? | (not discussed) | **No.** In its family N_{q,θ} it is PPT only at (2 − √2, π/8): proved in closed form (Step 1) |
 | Best 4-dim superactivation rate (with a 4-dim erasure channel) | 0.01067 | **0.01295** for a PPT channel in a broader key/shield family (Step 2, certified) |
 | Largest PPT margin that keeps privacy | (not discussed) | 1.2 × 10⁻³ in the key/shield family vs 3.25 × 10⁻⁴ for the paper's channel plus noise (Step 2) |
+| Why superactivation is fragile under noise | (not discussed) | P(δ) = 0.02134 − (3/8) δ log₂(1/δ) + O(δ): infinite initial slope, caused by rank deficiency of the environment's states (Step 3, Theorem 3) |
 
 Conventions used throughout: logarithms base 2; two-qubit inputs ordered
 key ⊗ shield (A₁ ⊗ A₂); the sign-corrected M₁ = ½ diag(√(2−√2), −√(2+√2)).

@@ -162,9 +162,13 @@ environment learns a little, but Bob gains more. The paper's design principle,
 broader family.
 
 **Connection to Step 3.** The paper's line in panel (a) drops steeply as soon as
-noise is added, while the optimised frontier is nearly linear. This fits the
-suspicion that the steepness comes from $I(X;E)$ starting at exactly zero, which
-the optimum avoids. Step 3 tests this directly.
+noise is added, while the optimised frontier is nearly linear. We suggested here
+that the steepness might come from $I(X;E)$ starting at exactly zero. **Step 3
+showed this is not the cause**: the steepness is a $\delta\log(1/\delta)$ effect
+of rank deficiency, and the optimum is just as fragile at realistic noise levels
+(see `04_noise_fragility/notes.md`, Section 6). The frontier here is nearly
+linear because it re-optimises the channel at each margin, rather than adding
+noise to one fixed channel.
 
 ## 5. Caveats
 
