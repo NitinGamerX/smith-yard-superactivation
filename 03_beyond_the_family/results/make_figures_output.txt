@@ -1,0 +1,2 @@
+privacy runs out at margin 3.25e-04 (paper + noise) vs 1.21e-03 (optimised family): ratio 3.7
+figure written to figures/frontier.png

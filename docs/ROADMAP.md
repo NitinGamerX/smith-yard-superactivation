@@ -10,8 +10,8 @@ Status legend: ✅ done · 🔄 in progress · ⬜ not started
 |---|---|---|---|
 | 0 | `01_reproduction/` | Set up the repository; reproduce every number in the paper | ✅ |
 | 1 | `02_ppt_structure/` | **Why is the example PPT?** Closed-form spectrum of the partial transpose for the family N_{q,θ}; is the paper's channel an isolated PPT point, and where does q = 2 − √2 come from? | ✅ Theorem 1: PPT iff (q, θ) = (2 − √2, π/8 mod π/4) |
-| 2 | `03_beyond_the_family/` | **Is there slack anywhere?** (next) In larger families of key/shield channels, is there a region that is strictly PPT and still has positive private information? | ⬜ |
-| 3 | `04_noise_fragility/` | **Why is superactivation so fragile?** Small-δ asymptotics of I(X;B) and I(X;E) under depolarizing noise; is the growth of I(X;E) really δ log(1/δ)? | ⬜ |
+| 2 | `03_beyond_the_family/` | **Is there slack anywhere?** In larger families of key/shield channels, is there a region that is strictly PPT and still has positive private information? | ✅ Theorem 2 (PPT test for Bell-diagonal keys); certified frontier: privacy up to margin 1.2 × 10⁻³ (3.7× the noisy paper channel); a PPT channel with rate 0.01295 > 0.01067 |
+| 3 | `04_noise_fragility/` | **Why is superactivation so fragile?** (next) Small-δ asymptotics of I(X;B) and I(X;E) under depolarizing noise; is the growth of I(X;E) really δ log(1/δ)? | ⬜ |
 | 4 | `05_noise_models/` | **Other noise and other inputs.** Noise before/after the channel (depolarizing, dephasing, amplitude damping) and on key vs shield; does re-optimising the ensemble restore robustness? Is fragility generic for channels where the environment learns exactly nothing? | ⬜ |
 | 5 | `06_thresholds/` | **Sharper thresholds.** Optimise inputs to widen the non-convexity range (p < 0.044) and the erasure window (ε < 0.5054) | ⬜ |
 | 6 | `07_recent_channels/` | **Stretch:** connections with recently proposed zero-capacity channels | ⬜ |

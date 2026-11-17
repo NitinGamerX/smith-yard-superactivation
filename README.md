@@ -50,6 +50,12 @@ smith-yard-superactivation/
 │   ├── expected_output_symbolic.txt
 │   ├── expected_output_numeric.txt
 │   └── figures/ppt_region.png
+├── 03_beyond_the_family/      <- Step 2: how much PPT margin a private channel can have
+│   ├── README.md
+│   ├── notes.md               <- Theorem 2, the frontier, findings
+│   ├── keyshield.py, frontier_search.py, verify_best.py, make_figures.py
+│   ├── results/               <- certified channels and the frontier table
+│   └── figures/frontier.png
 └── report/                    <- written reports
     ├── README.md
     ├── intermediate_report.tex
@@ -92,6 +98,8 @@ cd ../02_ppt_structure && python ppt_family_symbolic.py      # ~5 s
 | Non-convexity range | p < 0.0041 | p < 0.0440 using the exact two-copy term |
 | Erasure tolerance (paper's input) | (ε = 1/2) | superactivation persists for ε < 0.5054 |
 | Is the example's PPT property robust? | (not discussed) | **No.** In its family N_{q,θ} it is PPT only at (2 − √2, π/8): proved in closed form (Step 1) |
+| Best 4-dim superactivation rate (with a 4-dim erasure channel) | 0.01067 | **0.01295** for a PPT channel in a broader key/shield family (Step 2, certified) |
+| Largest PPT margin that keeps privacy | (not discussed) | 1.2 × 10⁻³ in the key/shield family vs 3.25 × 10⁻⁴ for the paper's channel plus noise (Step 2) |
 
 Conventions used throughout: logarithms base 2; two-qubit inputs ordered
 key ⊗ shield (A₁ ⊗ A₂); the sign-corrected M₁ = ½ diag(√(2−√2), −√(2+√2)).

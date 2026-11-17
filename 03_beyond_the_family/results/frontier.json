@@ -1,0 +1,72 @@
+[
+ {
+  "eta": 0.0,
+  "private_info": 0.025896289151995155,
+  "superactivation_rate": 0.012948144575997578,
+  "certified_margin": -9.030635865033887e-17,
+  "repair_weight": 6.193933610483086e-06
+ },
+ {
+  "eta": 0.0001,
+  "private_info": 0.02270992546865025,
+  "superactivation_rate": 0.011354962734325125,
+  "certified_margin": 0.00010000000000000032,
+  "repair_weight": 1.855100962734479e-05
+ },
+ {
+  "eta": 0.0002,
+  "private_info": 0.02021234731589394,
+  "superactivation_rate": 0.01010617365794697,
+  "certified_margin": 0.00019999999999998776,
+  "repair_weight": 7.5350640403854695e-06
+ },
+ {
+  "eta": 0.0004,
+  "private_info": 0.015611584353505403,
+  "superactivation_rate": 0.007805792176752702,
+  "certified_margin": 0.0004000000000000226,
+  "repair_weight": 6.923032774909162e-06
+ },
+ {
+  "eta": 0.0006,
+  "private_info": 0.01140243191110768,
+  "superactivation_rate": 0.00570121595555384,
+  "certified_margin": 0.0005999999999999917,
+  "repair_weight": 9.466049061315043e-06
+ },
+ {
+  "eta": 0.0008,
+  "private_info": 0.007468126103860051,
+  "superactivation_rate": 0.0037340630519300255,
+  "certified_margin": 0.0008000000000000647,
+  "repair_weight": 1.0641874306778626e-05
+ },
+ {
+  "eta": 0.001,
+  "private_info": 0.003760132602535826,
+  "superactivation_rate": 0.001880066301267913,
+  "certified_margin": 0.0010000000000000202,
+  "repair_weight": 8.630302654592267e-06
+ },
+ {
+  "eta": 0.0011,
+  "private_info": 0.0019698903547444857,
+  "superactivation_rate": 0.0009849451773722429,
+  "certified_margin": 0.0011000000000000116,
+  "repair_weight": 6.907090928631248e-06
+ },
+ {
+  "eta": 0.0012,
+  "private_info": 0.0001889797374052815,
+  "superactivation_rate": 9.448986870264076e-05,
+  "certified_margin": 0.0012000000000000207,
+  "repair_weight": 8.56501431003852e-06
+ },
+ {
+  "eta": 0.0013,
+  "private_info": -0.0015705059294002233,
+  "superactivation_rate": -0.0007852529647001116,
+  "certified_margin": 0.0012999999999999954,
+  "repair_weight": 1.1523678340344604e-05
+ }
+]
