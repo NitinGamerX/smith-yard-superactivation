@@ -1,0 +1,12 @@
+[1] Choi state = Bell(key) x shield decomposition (Eq. 3): True
+[2] partial transpose = block form (Eq. 6):               True
+[3] block sizes of the partial transpose: [1, 1, 1, 1, 2, 2, 2, 2, 4]
+    spectrum equals Eq. (7), with multiplicities:           True
+[4] upper bound from the K_odd block:  q <= 2 - sqrt(2) = 0.58578644
+    lower bound q_low(m) = 2m/(1+2m) is increasing in m: True
+    q_low(m) = q_up only at m = [sqrt(2)/2]  (= 1/sqrt2, the minimum of m, reached iff theta = pi/8 mod pi/4)
+    eigenvalues at the paper's point: [0, 1/2 - sqrt(2)/4, -1/2 + sqrt(2)/2]
+[5] printed sign: -(1-q) sin(2 theta)/4 is an eigenvalue:    True
+    its value at the paper's point: -1/4 + sqrt(2)/8 = -0.073223305
+[6] Bob's states are (q|x><x| + (1-q)|1-x><1-x|) (x) I/2:   True
+    environment's states are identical for x = 0, 1:            True

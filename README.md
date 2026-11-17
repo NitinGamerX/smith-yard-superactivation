@@ -35,10 +35,21 @@ smith-yard-superactivation/
 ├── requirements.txt           <- Python dependencies
 ├── docs/
 │   └── ROADMAP.md             <- the plan, step by step, with status
+├── common/
+│   ├── README.md
+│   └── qtools.py              <- shared numerical tools (Steps 1+)
 ├── 01_reproduction/           <- Step 0: reproduce the paper's numbers
 │   ├── README.md
 │   ├── superactivation_numerics.py
 │   └── expected_output.txt
+├── 02_ppt_structure/          <- Step 1: why the example is PPT
+│   ├── README.md
+│   ├── notes.md               <- derivation and Theorem 1
+│   ├── ppt_family_symbolic.py
+│   ├── ppt_family_numeric.py
+│   ├── expected_output_symbolic.txt
+│   ├── expected_output_numeric.txt
+│   └── figures/ppt_region.png
 └── report/                    <- written reports
     ├── README.md
     ├── intermediate_report.tex
@@ -63,13 +74,13 @@ pip install -r requirements.txt
 
 ## Quick start
 
-```bash
-cd 01_reproduction
-python superactivation_numerics.py
-```
+Each step folder has a README saying how to run it and an `expected_output*.txt`
+to compare against. For example:
 
-This takes about 15 seconds and should print the same numbers as
-[`01_reproduction/expected_output.txt`](01_reproduction/expected_output.txt).
+```bash
+cd 01_reproduction && python superactivation_numerics.py     # ~15 s
+cd ../02_ppt_structure && python ppt_family_symbolic.py      # ~5 s
+```
 
 ## Results so far
 
@@ -80,6 +91,7 @@ This takes about 15 seconds and should print the same numbers as
 | Q(N_H ⊗ A_e) | > 0.01 | ≥ 0.010670 |
 | Non-convexity range | p < 0.0041 | p < 0.0440 using the exact two-copy term |
 | Erasure tolerance (paper's input) | (ε = 1/2) | superactivation persists for ε < 0.5054 |
+| Is the example's PPT property robust? | (not discussed) | **No.** In its family N_{q,θ} it is PPT only at (2 − √2, π/8): proved in closed form (Step 1) |
 
 Conventions used throughout: logarithms base 2; two-qubit inputs ordered
 key ⊗ shield (A₁ ⊗ A₂); the sign-corrected M₁ = ½ diag(√(2−√2), −√(2+√2)).

@@ -1,0 +1,13 @@
+[1] max |numeric - closed form| over 500 random (q, theta): 3.4e-16
+[2] grid points that are PPT: 0 of 707301  (expected: the PPT set is a single point, which a grid misses)
+    (paper: q = 0.5858, theta/pi = 0.1250; also theta/pi = 0.3750 by symmetry)
+    min eigenvalue at the paper's point: -4.9e-17
+    perturbed by (dq, dtheta) = (+1e-06, +0e+00): -4.27e-07
+    perturbed by (dq, dtheta) = (-1e-06, +0e+00): -3.02e-07
+    perturbed by (dq, dtheta) = (+0e+00, +1e-06): -1.46e-07
+    perturbed by (dq, dtheta) = (+0e+00, -1e-06): -1.46e-07
+    perturbed by (dq, dtheta) = (+1e-06, +1e-06): -4.27e-07
+    perturbed by (dq, dtheta) = (-1e-06, +1e-06): -4.48e-07
+[3] over 200 random members: max |I(X;E)| = 0.0e+00, max |I(X;B) - (1 - h(q))| = 5.6e-16
+    private information at the PPT point: 1 - h(2 - sqrt2) = 0.021340
+figure written to figures/ppt_region.png
