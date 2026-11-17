@@ -1,0 +1,5 @@
+paper, r = 4: from the paper's input 0.505392; best of 30 random starts 0.505394; random starts above 0.5001: 1
+paper, r = 8: from the paper's input 0.505392; best of 30 random starts 0.505356; random starts above 0.5001: 1
+  -> best eps* = 0.505394 (paper's input: 0.505393); H(R|E) = 0.99562, H(R|B) = 0.97436
+step2_optimum, r = 4: from the paper's input 0.506579; best of 4 random starts 0.506590; random starts above 0.5001: 1
+  -> best eps* = 0.506590 (paper's input: 0.506579); H(R|E) = 0.96810, H(R|B) = 0.94291

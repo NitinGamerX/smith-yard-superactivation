@@ -1,0 +1,16 @@
+paper input : p* = 0.044045  (J = -0.463166, Ibar = +0.010670)  [5 s]
+random 0    : p* = 0.000000  (J = -0.000000, Ibar = -0.000000)  [3 s]
+best so far: p* = 0.044045 (paper's input: 0.044045)
+paper input : p* = 0.044045  (J = -0.463166, Ibar = +0.010670)  [5 s]
+random 0    : p* = 0.000000  (J = -0.000000, Ibar = -0.000000)  [3 s]
+random 1    : p* = 0.000000  (J = -0.000010, Ibar = -0.000000)  [4 s]
+random 2    : p* = 0.000000  (J = -0.000006, Ibar = -0.000000)  [3 s]
+random 3    : p* = 0.000000  (J = -0.000000, Ibar = -0.000000)  [3 s]
+random 4    : p* = 0.000000  (J = -0.000006, Ibar = -0.000000)  [3 s]
+random 5    : p* = 0.000000  (J = -0.000003, Ibar = -0.000000)  [3 s]
+best so far: p* = 0.044045 (paper's input: 0.044045)
+p = 0.040: max I_c(M_p (x) M_p) from the paper's input +7.836e-05; best of 12 random starts -1.696e-07
+p = 0.044: max I_c(M_p (x) M_p) from the paper's input +9.345e-07; best of 12 random starts -1.571e-07
+p = 0.046: max I_c(M_p (x) M_p) from the paper's input -4.359e-05; best of 12 random starts -1.259e-07
+p = 0.050: max I_c(M_p (x) M_p) from the paper's input -1.443e-04; best of 12 random starts -5.548e-08
+p = 0.060: max I_c(M_p (x) M_p) from the paper's input -4.638e-04; best of 12 random starts -1.346e-07

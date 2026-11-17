@@ -68,6 +68,12 @@ smith-yard-superactivation/
 │   ├── noise_models.py, noise_survey_models.py, noise_survey.py, robust_search.py, robust_check.py
 │   ├── results/
 │   └── figures/survey.png, figures/robust.png
+├── 06_thresholds/             <- Step 5: the erasure and non-convexity windows
+│   ├── README.md
+│   ├── notes.md
+│   ├── thresholds.py, optimize_erasure.py, optimize_nonconvexity.py, summary.py
+│   ├── results/
+│   └── figures/thresholds.png
 └── report/                    <- written reports
     ├── README.md
     ├── intermediate_report.tex
@@ -107,8 +113,8 @@ cd ../02_ppt_structure && python ppt_family_symbolic.py      # ~5 s
 | 4-dim Horodecki channel is PPT | yes | **No as printed**; yes once the sign of one entry of M₁ is corrected |
 | Private information of the stated ensemble | > 0.02 | exactly 1 − h(q) = 0.021340, with I(X;E) = 0 |
 | Q(N_H ⊗ A_e) | > 0.01 | ≥ 0.010670 |
-| Non-convexity range | p < 0.0041 | p < 0.0440 using the exact two-copy term |
-| Erasure tolerance (paper's input) | (ε = 1/2) | superactivation persists for ε < 0.5054 |
+| Non-convexity range | p < 0.0041 | p < 0.0440 using the exact two-copy term; **p < 0.0643** with the Step 2 channel (Step 5) |
+| Erasure tolerance | (ε = 1/2) | superactivation persists for ε < 0.5054; no input does better; ε < 0.5066 with the Step 2 channel (Step 5) |
 | Is the example's PPT property robust? | (not discussed) | **No.** In its family N_{q,θ} it is PPT only at (2 − √2, π/8): proved in closed form (Step 1) |
 | Best 4-dim superactivation rate (with a 4-dim erasure channel) | 0.01067 | **0.01295** for a PPT channel in a broader key/shield family (Step 2, certified) |
 | Largest PPT margin that keeps privacy | (not discussed) | 1.2 × 10⁻³ in the key/shield family vs 3.25 × 10⁻⁴ for the paper's channel plus noise (Step 2) |

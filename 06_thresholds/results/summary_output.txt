@@ -1,0 +1,3 @@
+paper: eps* = 0.505393 (paper's input), 0.505394 (best input found); J = -0.463167, Ibar = +0.010670, p* = 0.044045
+step2_optimum: eps* = 0.506579 (paper's input), 0.506590 (best input found); J = -0.376917, Ibar = +0.012948, p* = 0.064289
+wrote results/summary.json, figures/thresholds.png
