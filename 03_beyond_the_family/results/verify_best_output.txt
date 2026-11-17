@@ -15,4 +15,4 @@
 [2] key off-diagonal Bell blocks: 8.0e-18 (Bell-diagonal key); Theorem 2 vs direct spectrum: 2.2e-16; PPT margin = 1.000e-03
 [3] I(X;B) = 0.022654, I(X;E) = 0.018894, private information = 0.003760
 [4] I_c(channel (x) A_e) directly = 0.001880;  half the private information = 0.001880
-[5] max coherent information of the channel alone, 3000 random inputs: 1.33e-15
+[5] max coherent information of the channel alone, 3000 random inputs: 1.11e-15

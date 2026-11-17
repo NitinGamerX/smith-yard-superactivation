@@ -1,0 +1,9 @@
+{
+ "mu": 0.0002,
+ "private_info": 0.011699267411765302,
+ "choi_min": 0.0001999999999999903,
+ "pt_margin": 0.00019961411554589298,
+ "repair_weight": 0.0,
+ "baseline_private_info": 0.011699267411765302,
+ "baseline_choi_min": 0.0001999999999999903
+}

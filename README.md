@@ -62,6 +62,12 @@ smith-yard-superactivation/
 │   ├── expansion.py, fragility_analysis.py
 │   ├── results/
 │   └── figures/fragility.png
+├── 05_noise_models/           <- Step 4: 19 noise models; can robustness be bought?
+│   ├── README.md
+│   ├── notes.md               <- Lemma 1′, survey, robustness search
+│   ├── noise_models.py, noise_survey_models.py, noise_survey.py, robust_search.py, robust_check.py
+│   ├── results/
+│   └── figures/survey.png, figures/robust.png
 └── report/                    <- written reports
     ├── README.md
     ├── intermediate_report.tex
@@ -107,6 +113,7 @@ cd ../02_ppt_structure && python ppt_family_symbolic.py      # ~5 s
 | Best 4-dim superactivation rate (with a 4-dim erasure channel) | 0.01067 | **0.01295** for a PPT channel in a broader key/shield family (Step 2, certified) |
 | Largest PPT margin that keeps privacy | (not discussed) | 1.2 × 10⁻³ in the key/shield family vs 3.25 × 10⁻⁴ for the paper's channel plus noise (Step 2) |
 | Why superactivation is fragile under noise | (not discussed) | P(δ) = 0.02134 − (3/8) δ log₂(1/δ) + O(δ): infinite initial slope, caused by rank deficiency of the environment's states (Step 3, Theorem 3) |
+| Which noise is worst | (not discussed) | All 19 models tested are fragile; dephasing on the key worst (coefficient 1, privacy gone at 0.2% noise), amplitude damping mildest (Step 4) |
 
 Conventions used throughout: logarithms base 2; two-qubit inputs ordered
 key ⊗ shield (A₁ ⊗ A₂); the sign-corrected M₁ = ½ diag(√(2−√2), −√(2+√2)).

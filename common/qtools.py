@@ -53,9 +53,8 @@ def apply(kraus, rho):
 
 def complement(kraus, rho):
     """Complementary channel output [N^c(rho)]_{kl} = Tr(K_k rho K_l^dag)."""
-    n = len(kraus)
-    return np.array([[np.trace(kraus[k] @ rho @ kraus[l].conj().T) for l in range(n)]
-                     for k in range(n)])
+    K = np.asarray(kraus)
+    return np.einsum("kab,lab->kl", K @ rho, K.conj())
 
 
 def choi(kraus):

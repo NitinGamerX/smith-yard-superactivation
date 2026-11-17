@@ -19,9 +19,9 @@
     environment-side joint state: rank 8/16 (average input), ['8/8', '8/8'] (each x)
     Bob's states: rank 4/4 (average), ['4/4', '4/4'] (each x)
     kernel weights: average 0.500000, each x [0.0, 0.0]
-    kappa_E = 0.500000  (measured slope of I(X;E): 0.499977)
+    kappa_E = 0.500000  (measured slope of I(X;E): 0.499970)
     kappa_B = 0.000000
-    P(d) = P(0) + (kappa_B - kappa_E) d log2(1/d) + b d:  predicted -0.500000, measured -0.499977, b = +0.9438
+    P(d) = P(0) + (kappa_B - kappa_E) d log2(1/d) + b d:  predicted -0.500000, measured -0.499970, b = +0.9436
     private information P(0) = 0.025945; reaches zero at d* = 0.006360
     smallest non-zero eigenvalue of the environment-side states for each x: 2.33e-07
     effective slope of I(X;E), decade by decade: [1e-02,1e-03]: 0.376, [1e-03,1e-04]: 0.377, [1e-04,1e-05]: 0.388, [1e-05,1e-06]: 0.437, [1e-06,1e-07]: 0.486, [1e-07,1e-08]: 0.498, [1e-08,1e-09]: 0.500, [1e-09,1e-10]: 0.500

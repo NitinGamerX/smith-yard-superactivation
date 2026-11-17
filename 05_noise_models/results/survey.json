@@ -1,0 +1,386 @@
+{
+ "paper": [
+  {
+   "model": "global depolarizing mixture (Step 3)",
+   "kappa_E": 0.3750000178677428,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.3750000178677428,
+   "measured_slope": -0.3749927944994556,
+   "g_star": 0.00506217488580601,
+   "P_at_1e-3": 0.016245925592228705,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input depolarizing, key",
+   "kappa_E": 0.42677673849323583,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.42677673849323583,
+   "measured_slope": -0.4267706799322554,
+   "g_star": 0.004633497566851142,
+   "P_at_1e-3": 0.015789526821484934,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input depolarizing, shield",
+   "kappa_E": 0.271446659831854,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.271446659831854,
+   "measured_slope": -0.27144651521013297,
+   "g_star": 0.00740150737691723,
+   "P_at_1e-3": 0.0176708467760891,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input depolarizing, both",
+   "kappa_E": 0.6982233400362701,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.6982233400362701,
+   "measured_slope": -0.6982321677697549,
+   "g_star": 0.0028033618111722707,
+   "P_at_1e-3": 0.012682904784694582,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input dephasing, key",
+   "kappa_E": 1.0000000709393357,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.0000000709393357,
+   "measured_slope": -1.000000927080602,
+   "g_star": 0.0020588071171392165,
+   "P_at_1e-3": 0.009932157912379225,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input dephasing, shield",
+   "kappa_E": 0.5000000673327092,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5000000673327092,
+   "measured_slope": -0.5000012656453385,
+   "g_star": 0.004413580120645774,
+   "P_at_1e-3": 0.015429991907767615,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input dephasing, both",
+   "kappa_E": 1.500000102521055,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.500000102521055,
+   "measured_slope": -1.5000027274626306,
+   "g_star": 0.0013813361474869369,
+   "P_at_1e-3": 0.0051882679066328485,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input amplitude damping, key",
+   "kappa_E": 0.17677671933697106,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.17677671933697106,
+   "measured_slope": -0.17676523447936152,
+   "g_star": 0.011020083147554009,
+   "P_at_1e-3": 0.018794939560251134,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input amplitude damping, shield",
+   "kappa_E": 0.14644661128396483,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.14644661128396483,
+   "measured_slope": -0.14644786985095992,
+   "g_star": 0.015732722940655145,
+   "P_at_1e-3": 0.01939848091175067,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "input amplitude damping, both",
+   "kappa_E": 0.32322331926904707,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.32322331926904707,
+   "measured_slope": -0.3232231306432901,
+   "g_star": 0.0060134959485981625,
+   "P_at_1e-3": 0.016953376217661242,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output depolarizing, key",
+   "kappa_E": 0.42677671037942677,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.42677671037942677,
+   "measured_slope": -0.42676954361678565,
+   "g_star": 0.004633497566851053,
+   "P_at_1e-3": 0.015789526821484934,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output depolarizing, shield",
+   "kappa_E": 0.2714466153909192,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.2714466153909192,
+   "measured_slope": -0.27144992415654234,
+   "g_star": 0.007401507376917169,
+   "P_at_1e-3": 0.017670846776089988,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output depolarizing, both",
+   "kappa_E": 0.6982233694273703,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.6982233694273703,
+   "measured_slope": -0.6982204035625384,
+   "g_star": 0.0028033618111724303,
+   "P_at_1e-3": 0.01268290478469325,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output dephasing, key",
+   "kappa_E": 1.0000000658590058,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.0000000658590058,
+   "measured_slope": -1.000001060764775,
+   "g_star": 0.002058807117139216,
+   "P_at_1e-3": 0.009932157912378337,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output dephasing, shield",
+   "kappa_E": 0.5000000672873461,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5000000672873461,
+   "measured_slope": -0.49999899301439893,
+   "g_star": 0.004413580120645879,
+   "P_at_1e-3": 0.01542999190776806,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output dephasing, both",
+   "kappa_E": 1.5000001819322453,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.5000001819322453,
+   "measured_slope": -1.500000454831691,
+   "g_star": 0.001381336147486884,
+   "P_at_1e-3": 0.0051882679066328485,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output amplitude damping, key",
+   "kappa_E": 0.1767767160089905,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.1767767160089905,
+   "measured_slope": -0.17678321500061867,
+   "g_star": 0.011093592422422978,
+   "P_at_1e-3": 0.018796551884662227,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output amplitude damping, shield",
+   "kappa_E": 0.14644662053595744,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.14644662053595744,
+   "measured_slope": -0.14644913985060262,
+   "g_star": 0.01573816578181593,
+   "P_at_1e-3": 0.0193987923982617,
+   "P0": 0.021339915649840613
+  },
+  {
+   "model": "output amplitude damping, both",
+   "kappa_E": 0.3232233300345871,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.3232233300345871,
+   "measured_slope": -0.323222529064512,
+   "g_star": 0.006028651503371011,
+   "P_at_1e-3": 0.016955296251993435,
+   "P0": 0.021339915649840613
+  }
+ ],
+ "step2_optimum": [
+  {
+   "model": "global depolarizing mixture (Step 3)",
+   "kappa_E": 0.5000000315438922,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5000000315438922,
+   "measured_slope": -0.499970317759308,
+   "g_star": 0.006360138053928921,
+   "P_at_1e-3": 0.020863154812378992,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input depolarizing, key",
+   "kappa_E": 0.5021941767801237,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5021941767801237,
+   "measured_slope": -0.5021874029250271,
+   "g_star": 0.005636094972959445,
+   "P_at_1e-3": 0.020233190584461713,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input depolarizing, shield",
+   "kappa_E": 0.39079339686618214,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.39079339686618214,
+   "measured_slope": -0.39082654846583686,
+   "g_star": 0.007737713101336788,
+   "P_at_1e-3": 0.021580991019089835,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input depolarizing, both",
+   "kappa_E": 0.8929876457063358,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.8929876457063358,
+   "measured_slope": -0.8929973745534219,
+   "g_star": 0.003208274452732543,
+   "P_at_1e-3": 0.016528420456616955,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input dephasing, key",
+   "kappa_E": 0.9953028096588766,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.9953028096588766,
+   "measured_slope": -0.9953027305076567,
+   "g_star": 0.002596348683953312,
+   "P_at_1e-3": 0.014580934998211337,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input dephasing, shield",
+   "kappa_E": 0.5676429503514631,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5676429503514631,
+   "measured_slope": -0.5676465266140074,
+   "g_star": 0.004955838358181635,
+   "P_at_1e-3": 0.01939220541415354,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input dephasing, both",
+   "kappa_E": 1.5629457246664424,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.5629457246664424,
+   "measured_slope": -1.5614380243889388,
+   "g_star": 0.0016744945252993527,
+   "P_at_1e-3": 0.009281158686773594,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input amplitude damping, key",
+   "kappa_E": 0.25336849246291043,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.25336849246291043,
+   "measured_slope": -0.25339474028882303,
+   "g_star": 0.01289391833453004,
+   "P_at_1e-3": 0.02321788452353224,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input amplitude damping, shield",
+   "kappa_E": 0.24616912183354905,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.24616912183354905,
+   "measured_slope": -0.24620219757553227,
+   "g_star": 0.015418061603308138,
+   "P_at_1e-3": 0.02347301277432301,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "input amplitude damping, both",
+   "kappa_E": 0.4995375654064208,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.4995375654064208,
+   "measured_slope": -0.49960903628200365,
+   "g_star": 0.006536346444413078,
+   "P_at_1e-3": 0.020904352616538446,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output depolarizing, key",
+   "kappa_E": 0.5021941835222522,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5021941835222522,
+   "measured_slope": -0.5021886060825833,
+   "g_star": 0.005636094972959177,
+   "P_at_1e-3": 0.02023319058446127,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output depolarizing, shield",
+   "kappa_E": 0.386437280999372,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.386437280999372,
+   "measured_slope": -0.386432550228361,
+   "g_star": 0.011343685414955338,
+   "P_at_1e-3": 0.02284049894157647,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output depolarizing, both",
+   "kappa_E": 0.8886315250146001,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.8886315250146001,
+   "measured_slope": -0.8886139373656063,
+   "g_star": 0.0036454802131281163,
+   "P_at_1e-3": 0.017557529583124287,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output dephasing, key",
+   "kappa_E": 0.9953027415861294,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.9953027415861294,
+   "measured_slope": -0.9953068747170171,
+   "g_star": 0.002596348683953287,
+   "P_at_1e-3": 0.014580934998215778,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output dephasing, shield",
+   "kappa_E": 0.5334541795396481,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5334541795396481,
+   "measured_slope": -0.5334821325416145,
+   "g_star": 0.007221553972350678,
+   "P_at_1e-3": 0.021160462160748184,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output dephasing, both",
+   "kappa_E": 1.5287569540891452,
+   "kappa_B": 0.0,
+   "predicted_slope": -1.5287569540891452,
+   "measured_slope": -1.528778646735229,
+   "g_star": 0.0018457094651457956,
+   "P_at_1e-3": 0.010632483928980196,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output amplitude damping, key",
+   "kappa_E": 0.2533684815716193,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.2533684815716193,
+   "measured_slope": -0.2533865855542752,
+   "g_star": 0.012993607245488223,
+   "P_at_1e-3": 0.023219603699272007,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output amplitude damping, shield",
+   "kappa_E": 0.24793660930112507,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.24793660930112507,
+   "measured_slope": -0.24639089278560236,
+   "g_star": 0.024977270729106254,
+   "P_at_1e-3": 0.02430547050807874,
+   "P0": 0.025945260189147668
+  },
+  {
+   "model": "output amplitude damping, both",
+   "kappa_E": 0.5013050409308921,
+   "kappa_B": 0.0,
+   "predicted_slope": -0.5013050409308921,
+   "measured_slope": -0.5013381073744938,
+   "g_star": 0.007796875742723479,
+   "P_at_1e-3": 0.02164951462777398,
+   "P0": 0.025945260189147668
+  }
+ ]
+}
