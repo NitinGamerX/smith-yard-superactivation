@@ -1,0 +1,675 @@
+% =====================================================================
+%  Quantum Information Science -- Project Report
+%  Paper: G. Smith and J. Yard, "Quantum Communication With Zero-Capacity
+%         Channels", Science 321, 1812 (2008)
+%
+%  EDIT HERE: group name and team members (used on the title page)
+% =====================================================================
+\newcommand{\groupname}{[Group Name]}
+\newcommand{\memberOneName}{[Member 1 Name]}
+\newcommand{\memberOneRoll}{[Roll Number]}
+\newcommand{\memberOneEmail}{[email@domain]}
+\newcommand{\memberTwoName}{[Member 2 Name]}
+\newcommand{\memberTwoRoll}{[Roll Number]}
+\newcommand{\memberTwoEmail}{[email@domain]}
+\newcommand{\memberThreeName}{[Member 3 Name]}
+\newcommand{\memberThreeRoll}{[Roll Number]}
+\newcommand{\memberThreeEmail}{[email@domain]}
+\newcommand{\coursename}{Quantum Information Science}
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{listings}
+\lstdefinestyle{pystyle}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{orange!70!black},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  frame=single, rulecolor=\color{gray!50},
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  tabsize=4, upquote=true
+}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\proj}[1]{\lvert #1 \rangle\langle #1 \rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\NH}{\mathcal{N}_H}
+\newcommand{\Ae}{\mathcal{A}_e}
+\newcommand{\Qcap}{\mathcal{Q}}
+\newcommand{\Pcap}{\mathcal{P}}
+\newcommand{\QA}{\mathcal{Q}_{\mathcal{A}}}
+\newcommand{\Ic}{I_c}
+
+\begin{document}
+
+% ===================== TITLE PAGE =====================
+\begin{titlepage}
+\centering
+\vspace*{5cm}
+{\LARGE\bfseries \coursename}\\[4pt]
+{\Large \bfseries Project Report}\\[1.5cm]
+{\LARGE Superactivation of the Quantum Capacity\par}
+\vspace{0.4cm}
+{\large A study of G.~Smith and J.~Yard, \emph{Quantum Communication With Zero-Capacity Channels} (Science \textbf{321}, 1812, 2008), with a reproduction of its explicit example and possible directions for further work\par}
+\vspace{1.5cm}
+{\large \textbf{Group:} \groupname\par}
+\vspace{1cm}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Name} & \textbf{Roll Number} & \textbf{Email} \\
+\midrule
+\memberOneName & \memberOneRoll & \memberOneEmail \\
+\memberTwoName & \memberTwoRoll & \memberTwoEmail \\
+\memberThreeName & \memberThreeRoll & \memberThreeEmail \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large \par}
+\end{titlepage}
+
+% ===================== ABSTRACT =====================
+\begin{abstract}
+In classical information theory, a channel with zero capacity is useless in every context, and capacities of independent channels simply add. Smith and Yard showed that the quantum capacity behaves very differently: a positive-partial-transpose (PPT) ``Horodecki'' channel and a $50\%$ erasure channel, each with zero quantum capacity, have strictly positive quantum capacity when used together. This report summarizes what we learned from the paper: the background needed to understand the result, the main idea of the proof, and its consequences for additivity, convexity, and the computability of the quantum capacity. We also independently reproduced the paper's explicit four-dimensional example. In doing so we found that, as printed, the example's channel is not PPT; a single sign must be corrected, after which all of the paper's claims are reproduced, some of them more sharply than stated. Finally, we describe some observations from this reproduction, namely that the example appears to be finely tuned and quite sensitive to noise, and outline possible directions in which this work could be continued.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+Shannon's theory tells us that a classical channel has zero capacity exactly when its output is independent of its input, and that the capacity of two independent channels used together is the sum of their capacities. Together, these facts mean that a zero-capacity channel contributes nothing in any context.
+
+\medskip
+\noindent
+For quantum communication, the relevant figure of merit is the quantum capacity $\Qcap(\N)$: the number of qubits per channel use that can be transmitted with vanishing error. Smith and Yard~\cite{SY08} showed that two channels can satisfy
+\begin{equation}
+\Qcap(\N_1) = \Qcap(\N_2) = 0 \quad\text{and yet}\quad \Qcap(\N_1\otimes\N_2) > 0 .
+\end{equation}
+This effect, called \emph{superactivation}, has no classical analogue. It shows that the quantum capacity of a channel does not fully describe how useful the channel is.
+
+\medskip
+\noindent
+We chose this paper, in consultation with our instructor, because its main result is simple to state yet draws on almost every central idea of quantum Shannon theory (entropy, channels, capacities, entanglement, and cryptography), because it remains influential, and because its supporting material contains an explicit example that can be checked independently.
+
+\medskip
+\noindent
+Throughout, logarithms are base $2$, $H$ denotes von Neumann entropy, $I(A;B) = H(A)+H(B)-H(AB)$, and $h(p)$ is the binary entropy.
+
+% =====================================================================
+\section{Background in brief}\label{sec:background}
+% =====================================================================
+
+\paragraph{The classical baseline.} The capacity of a classical channel is $C = \max_{p_X} I(X;Y)$. In the converse proof, the ``noise'' term $H(Y^n|X^n)$ splits exactly into a sum over channel uses, so correlated inputs never help. As a result, the formula needs no regularization, capacity is additive, and $C=0$ only for channels whose output ignores the input.
+
+\paragraph{Quantum channels.} Every channel can be written as an isometry $V: A\to B\otimes E$ followed by discarding the environment $E$. Noise is information that flows to $E$. The \emph{complementary channel} describes what the environment receives, and the \emph{Choi state} $J_\N = (\mathrm{id}\otimes\N)(\Phi)$ encodes the whole channel in one bipartite state.
+
+\paragraph{Quantum capacity.} If the input is purified by a reference $R$, the coherent information is
+\begin{equation}
+\Ic(\N,\rho) = H(B)-H(E) = \tfrac12\big[I(R;B)-I(R;E)\big],
+\end{equation}
+which can be read as half of Bob's advantage over the environment in correlation with the reference. The quantum capacity is $\Qcap(\N) = \lim_n \frac1n \Qcap^{(1)}(\N^{\otimes n})$ with $\Qcap^{(1)} = \max_\rho \Ic$. The limit over many channel uses is genuinely needed: unlike the classical case, entangled inputs can make the environments of different channel uses correlated, which can increase the coherent information. This is why even deciding whether $\Qcap(\N)>0$ is hard.
+
+\paragraph{Private capacity.} The private capacity $\Pcap(\N)$ is the rate of classical messages that Bob can decode while an eavesdropper holding the whole environment learns nothing. It is given by the regularization of
+\begin{equation}
+\Pcap^{(1)}(\N) = \max_{\{p_x,\rho_x\}}\big[I(X;B)-I(X;E)\big].
+\end{equation}
+Any quantum code can be used to send secrets, so $\Qcap\le\Pcap$. For ensembles of pure states, $I(X;B)-I(X;E)$ equals the coherent information of the average state, so any excess of private over quantum communication comes from mixed ensemble states, that is, from the sender's local randomness.
+
+\paragraph{Two reasons for zero quantum capacity.} Two families of channels were known to have $\Qcap=0$, for completely different reasons.
+\begin{itemize}[leftmargin=*]
+\item \emph{Symmetric (antidegradable) channels.} If the environment receives the same output as Bob, any decoder Bob uses could also be used by the environment, producing two copies of quantum information, which the no-cloning theorem forbids. The $50\%$ erasure channel, which delivers the input to Bob or to the environment with equal probability, is the standard example. Such channels are far from disconnected: half of all inputs arrive perfectly.
+\item \emph{PPT (Horodecki) channels.} If the Choi state remains positive under partial transposition, every state the channel can produce is PPT. PPT states contain no distillable entanglement, even with unlimited classical communication, so the channel cannot transmit quantum information.
+\end{itemize}
+
+\paragraph{Key without entanglement.} Some PPT channels nevertheless have $\Pcap>0$~\cite{HHHO05}. The explanation is the \emph{private state}: a key bit shared by Alice and Bob together with a ``shield'' system, coupled by a key-dependent twist. Measuring the key in the computational basis gives a perfectly correlated bit that the eavesdropper knows nothing about, while the coherence that would make the state a Bell pair is locked into the shield, where local operations cannot recover it. Mixing such a state with a bit-flipped copy can make it exactly PPT while keeping some secret key.
+
+\begin{table}[ht]
+\centering
+\caption{The two channels combined in the paper.}
+\label{tab:two-zeros}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & $50\%$ erasure channel $\Ae$ & Horodecki channel $\NH$ \\
+\midrule
+Quantum capacity & $0$ & $0$ \\
+Reason & Bob and environment interchangeable (no-cloning) & Outputs PPT, no distillable entanglement \\
+Private capacity & $0$ & $>0$ \\
+What it offers & A genuinely quantum link, half of the time & A private advantage of Bob over the environment \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Summary of the paper}\label{sec:paper}
+% =====================================================================
+
+\Cref{fig:logic} shows the structure of the argument.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 0.6cm,
+  box/.style={draw, rounded corners, align=center, minimum width=3.6cm, minimum height=1.0cm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box, fill=orange!12] (q0) {Horodecki channel $\NH$\\ $\Qcap=0$ (PPT)};
+\node[box, fill=orange!12, right=of q0] (p0) {Same channel\\ $\Pcap>0$ (secret key)};
+\node[box, fill=teal!12, right=of p0] (a0) {$50\%$ erasure $\Ae$\\ $\Qcap=0$ (no-cloning)};
+\node[box, fill=violet!12, below=of p0, minimum width=5cm] (lem) {Key lemma: $\tfrac12\Pcap(\N)\le\QA(\N)$};
+\node[box, fill=violet!12, below=of lem, minimum width=5cm] (sa) {Superactivation: $\Qcap(\NH\otimes\Ae)>0$};
+\node[box, fill=gray!12, below=1.1cm of sa] (c2) {Non-convexity};
+\node[box, fill=gray!12, left=of c2] (c1) {Non-additivity};
+\node[box, fill=gray!12, right=of c2] (c3) {Gap $\Qcap^{(1)}$ vs $\Qcap$};
+\draw[arr] (p0) -- (lem);
+\draw[arr] (a0) |- (lem);
+\draw[arr] (lem) -- (sa);
+\draw[arr] (q0) |- (sa);
+\draw[arr] (sa) -- (c2);
+\draw[arr] (sa) -| (c1);
+\draw[arr] (sa) -| (c3);
+\end{tikzpicture}
+\caption{Structure of the paper's argument.}
+\label{fig:logic}
+\end{figure}
+
+\subsection{The key idea}
+The paper uses the \emph{assisted capacity} $\QA(\N) = \Qcap(\N\otimes\mathcal{A})$, where $\mathcal{A}$ is a symmetric channel of unbounded dimension~\cite{SSW08}. This quantity is better behaved than $\Qcap$ (it needs no regularization and is additive). The central new inequality is
+\begin{equation}\label{eq:keylemma}
+\tfrac12\,\Pcap(\N)\;\le\;\QA(\N).
+\end{equation}
+Applied to a PPT channel with positive private capacity, it gives $\Qcap(\NH\otimes\mathcal{A})\ge\tfrac12\Pcap(\NH)>0$, although both channels have zero quantum capacity on their own.
+
+\medskip
+\noindent
+A way of seeing why this works, which we found helpful, is the following. Take any pure state on $RAC$. Send $A$ through $\N$ and $C$ through a $50\%$ erasure channel, keeping $R$. Then
+\begin{equation}\label{eq:unified}
+\Ic(\N\otimes\Ae) = \tfrac12\big[I(R;B)-I(R;E)\big],
+\end{equation}
+where now $R$ need not purify the input. The erasure channel hands the rest of the purification to Bob or to the environment with equal probability, which contributes nothing on balance but allows $R$ to be anything. Choosing $R$ to be the full purification gives the coherent information; choosing $R$ to be a classical register gives half the private information. The factor $\tfrac12$ reflects that a perfect secret bit carries half as much correlation as a perfect qubit.
+
+\subsection{The finite-dimensional version}
+The supporting material makes this concrete. Given an ensemble $\{p_x,\rho_x\}$, one purifies each $\rho_x$ into a system $C$ using mutually orthogonal subspaces (so that $X$ stays classical with respect to the channel output and environment) and sends $C$ through a $50\%$ erasure channel of dimension $\sum_x\rank\rho_x$. A four-line entropy calculation then gives
+\begin{equation}\label{eq:SOM}
+\Ic(\N\otimes\Ae,\rho^{AC}) = \tfrac12\big[I(X;B)-I(X;E)\big] = \tfrac12\,H(X|E) - \tfrac12\,H(X|B).
+\end{equation}
+The second form has a clear interpretation (\cref{fig:branches}). When Bob receives $C$, his coherent information equals the environment's ignorance of the key; when the environment receives $C$, Bob's coherent information is minus his own ignorance of the key. The average is positive exactly when the channel gives Bob a private advantage.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, minimum width=2.4cm, minimum height=0.9cm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box, fill=teal!12] (b1) at (0,0) {Bob\\ holds $B, C$};
+\node[box, fill=orange!12] (e1) at (2.8,0) {Environment\\ holds $E$};
+\node[box, fill=teal!12] (b2) at (7.2,0) {Bob\\ holds $B$};
+\node[box, fill=orange!12] (e2) at (10.0,0) {Environment\\ holds $E, C$};
+\node[draw, dashed, rounded corners, fit=(b1)(e1), inner sep=8pt, label=above:{\small Probability $\tfrac12$}] (g1) {};
+\node[draw, dashed, rounded corners, fit=(b2)(e2), inner sep=8pt, label=above:{\small Probability $\tfrac12$}] (g2) {};
+\node[font=\small, below=0.2cm of g1] (v1) {$\Ic = H(X|E)\ge 0$};
+\node[font=\small, below=0.2cm of g2] (v2) {$\Ic = -H(X|B)\le 0$};
+\node[box, fill=gray!12, minimum width=6cm] (avg) at (5,-2.6) {Average: $\tfrac12[I(X;B)-I(X;E)]$};
+\draw[arr] (v1) -- (avg);
+\draw[arr] (v2) -- (avg);
+\end{tikzpicture}
+\caption{The two branches of the erasure channel.}
+\label{fig:branches}
+\end{figure}
+
+\medskip
+\noindent
+Since \eqref{eq:unified} holds for any pure state, the orthogonal subspaces are needed only to make the right-hand side of \eqref{eq:SOM} the private information of the ensemble. In the global state $\ket{\rho}^{XAC} = \sum_x\sqrt{p_x}\,\ket{x}^X\ket{\rho_x}^{AC}$, tracing out $C$ gives the classical-quantum state $\sum_x p_x\proj{x}^X\otimes\rho_x^{A}$ only if $\Tr_C\big(\ket{\rho_x}\bra{\rho_{x'}}\big) = 0$ for $x\neq x'$, which orthogonal supports on $C$ guarantee. Otherwise $X$ keeps some coherence, the mutual informations in \eqref{eq:SOM} are no longer those of the ensemble, and the construction can fail: for the paper's example, a purification without this property gives a negative coherent information (about $-0.197$).
+
+
+\medskip
+\noindent
+The explicit example is a four-dimensional Horodecki channel $\NH^{(4)}$ taken from~\cite{HPHH08}, acting on a ``key'' qubit and a ``shield'' qubit, defined by six Kraus operators with a mixing parameter $q = \tfrac{\sqrt2}{1+\sqrt2} = 2-\sqrt2$, together with the ensemble $\rho_x = \proj{x}\otimes\tfrac12 I$. The paper states that $I(X;B)-I(X;E)>0.02$, so that pairing $\NH^{(4)}$ with a four-dimensional $50\%$ erasure channel gives quantum capacity above $0.01$.
+
+\FloatBarrier
+\subsection{Consequences}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Non-additivity and context dependence.} $\Qcap(\NH\otimes\Ae)>\Qcap(\NH)+\Qcap(\Ae)$. Channels with the same quantum capacity (zero) can behave completely differently when paired with other channels, so a single number cannot describe a channel's usefulness.
+\item \textbf{Non-convexity.} A channel $\mathcal{M}_p$ that applies $\NH$ with small probability $p$ and the erasure channel otherwise (and tells Bob which) has positive capacity, although both components have zero capacity. The paper shows this for $0<p<0.0041$.
+\item \textbf{Single-use coherent information can be far from the capacity.} Using a channel where the sender chooses which of the two channels acts, the paper builds channels with $\Qcap^{(1)}=0$ but arbitrarily large $\Qcap$. (The gap grows with the input dimension, so it is large in absolute terms but not relative to the size of the input.)
+\end{itemize}
+The paper also suggests that the hashing rate may be too pessimistic as a benchmark for error correction in very noisy regimes. We read this as an interesting possibility rather than an established result, since the large effects occur for specially constructed channels.
+
+% =====================================================================
+\section{Reproducing the explicit example}\label{sec:findings}
+% =====================================================================
+To make sure we understood the example, we wrote a short program that builds $\NH^{(4)}$ from its Kraus operators and checks each quantitative claim directly: positivity under partial transposition of the Choi matrix, the mutual informations $I(X;B)$ and $I(X;E)$, and the coherent information of the combined channel computed in two independent ways. The full program is listed in \cref{app:code}.
+
+\subsection{A sign correction}
+With the Kraus operators exactly as printed, the partial transpose of the Choi matrix has a negative eigenvalue (about $-0.073$), so the channel is not PPT, and the stated ensemble gives negative private information. The issue persists under every convention we tried. It is resolved by a single sign: the second diagonal entry of $M_1$ should be negative,
+\begin{equation}
+M_1 = \tfrac12\operatorname{diag}\big(\sqrt{2-\sqrt2},\,-\sqrt{2+\sqrt2}\big).
+\end{equation}
+We later found that the same correction is made in the \texttt{qitensor} library by Dan Stahlke~\cite{qitensor}, in its implementation of this example. With it, every claim is reproduced (\cref{tab:M1}). Interestingly, the usual sanity check that the Kraus operators sum correctly cannot detect the error, because it involves only $M_1^2$; only the PPT test does.
+
+\begin{table}[!htbp]
+\centering
+\caption{The explicit example as printed and with the corrected sign.}
+\label{tab:M1}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & As printed & Corrected & Paper's claim \\
+\midrule
+Smallest eigenvalue of $J^{T_B}$ & $-0.0732$ & $0$ & PPT \\
+$I(X;B)$ & $0.021340$ & $0.021340$ & -- \\
+$I(X;E)$ & $0.165323$ & $0$ & -- \\
+$I(X;B)-I(X;E)$ & $-0.143983$ & $0.021340$ & $>0.02$ \\
+Coherent information with erasure & $-0.071991$ & $0.010670$ & $>0.01$ \\
+Non-convexity range & none & $p<0.004111$ & $p<0.0041$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Other observations}
+\begin{itemize}[leftmargin=*]
+\item \textbf{The environment learns nothing.} With the corrected channel, $I(X;E)=0$ exactly, and $I(X;B) = 1-h(q)$, so the paper's inequality is in fact an equality. This can be seen by hand: every entry of the environment's state that could depend on the key involves a trace that vanishes, and with the corrected sign the last such trace, $\Tr(M_0M_1^\dagger)$, is also zero.
+\item \textbf{Minor typos.} The printed bound $1-q\log q-(1-q)\log(1-q)$ equals $1+h(q)$; the intended expression is $1-h(q)\approx 0.0213$.
+\item \textbf{A wider non-convexity range.} For two uses of $\mathcal{M}_p$ on the paper's input,
+\[
+\Ic(\mathcal{M}_p\otimes\mathcal{M}_p,\rho^{AC}) = 2p(1-p)\,\Ic(\NH\otimes\Ae,\rho^{AC}) + p^2\,\Ic(\NH\otimes\NH,\rho^{AC}),
+\]
+since the $\Ae\otimes\Ae$ term vanishes. The paper bounds the last term below by the worst case $-2\log 6\approx-5.170$. Evaluating it directly gives $\Ic(\NH\otimes\NH,\rho^{AC})\approx-0.463$, so the condition becomes $p<2(0.01067)/\big(2(0.01067)+0.463\big)\approx0.044$, about ten times the paper's range. This is for the paper's fixed input; other inputs might extend it further.
+\item \textbf{More erasure can be tolerated.} Redoing the calculation with erasure probability $\varepsilon$ gives $(1-\varepsilon)H(X|E)-\varepsilon H(X|B)$. Only $\varepsilon\ge\tfrac12$ is relevant to superactivation: for $\varepsilon<\tfrac12$ the erasure channel is degradable and already has capacity $(1-2\varepsilon)\log d>0$ on its own, while for $\varepsilon\ge\tfrac12$ it is antidegradable and has zero capacity. For this example $H(X|E)=1$ and $H(X|B)=h(q)$, so superactivation persists for $\tfrac12\le\varepsilon<1/(1+h(q))\approx0.5054$, a narrow window just beyond the symmetric point.
+\end{itemize}
+
+% =====================================================================
+\section{What we found most interesting}\label{sec:interesting}
+% =====================================================================
+\begin{itemize}[leftmargin=*]
+\item \textbf{Two kinds of zero.} The two channels are useless for opposite reasons: one because Bob and the environment are interchangeable, the other because its entanglement is ``bound''. Each channel supplies exactly what the other lacks: the Horodecki channel breaks the symmetry between Bob and the environment, while the erasure channel provides a quantum link that can carry the shield's purification to Bob.
+\item \textbf{One expression behind three quantities.} The same expression $\tfrac12[I(R;B)-I(R;E)]$ gives the coherent information, half the private information, or the assisted capacity, depending only on what kind of reference $R$ is allowed.
+\item \textbf{Capacity depends on context.} Classically, capacity is an intrinsic property of a channel. Quantumly, how useful a channel is depends on what other channels are available.
+\item \textbf{The value of checking.} Reproducing the example ourselves showed that, as printed, it does not work, and that once corrected it is cleaner than the paper states.
+\end{itemize}
+
+\paragraph{Later developments.} The questions raised at the end of the paper have attracted a great deal of work. Superactivation has since been found for optical channels with Gaussian noise~\cite{SSY11} and for zero-error capacities~\cite{CCH11}; it has been shown that arbitrarily many channel uses may be needed even to detect positive quantum capacity~\cite{Cubitt15}; and recent work reports a third mechanism for zero quantum capacity~\cite{ZW26a}, superactivation of the private capacity~\cite{ZW26b}, and explicit finite-length protocols for the paper's pair of channels~\cite{PBDW26}. This makes it a lively area in which to continue.
+
+\newpage
+% =====================================================================
+\section{Possible directions for further work}\label{sec:plan}
+% =====================================================================
+While reproducing the example, we noticed two things that we find worth exploring further. They are preliminary numerical observations, obtained with the program in \cref{app:code} (checks 11 and 12).
+
+\paragraph{The example appears finely tuned.} The example belongs to a natural family of channels in which the mixing parameter $q$ and an angle $\theta$ (with $\theta=\pi/8$ in the paper) can vary. Every member of the family is a valid channel, and the environment learns nothing about the key throughout. However, numerically the channel is PPT only at the paper's exact values: changing $q$ or $\theta$ slightly in any direction produces a negative eigenvalue in the partial transpose. The example seems to sit exactly on the boundary of the PPT channels.
+
+\paragraph{The example appears fragile under noise.} We also mixed the channel with a small amount of completely depolarizing noise, $\N_\delta = (1-\delta)\NH+\delta\,\mathcal{D}$, and recomputed $I(X;B)$ and $I(X;E)$ for the paper's ensemble, treating the eavesdropper as holding the full environment of this mixture. The mixture remains PPT (in fact strictly so), yet the rate $\tfrac12[I(X;B)-I(X;E)]$ falls quickly and becomes negative just above $\delta\approx0.5\%$ (\cref{tab:fragility}). Bob's information barely changes, while the environment's information grows rapidly.
+
+\begin{table}[!ht]
+\centering
+\caption{Superactivation rate from the paper's ensemble under depolarizing noise of weight $\delta$ (\cref{app:code}, check 12).}
+\label{tab:fragility}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\delta$ & $I(X;B)$ & $I(X;E)$ & $\tfrac12[I(X;B)-I(X;E)]$ \\
+\midrule
+$0$     & $0.021340$ & $0$        & $+0.010670$ \\
+$0.002$ & $0.021254$ & $0.009352$ & $+0.005951$ \\
+$0.005$ & $0.021126$ & $0.020897$ & $+0.000114$ \\
+$0.010$ & $0.020913$ & $0.038033$ & $-0.008560$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\noindent These observations suggest several possible ways to continue, which we intend to keep open for now:
+\begin{itemize}[leftmargin=*]
+\item understanding analytically why the example is PPT, and whether it really is an isolated point of the PPT set within its family;
+\item understanding why the example is so sensitive to noise (for instance, whether the environment's information grows like $\delta\log(1/\delta)$ for small $\delta$), whether this sensitivity is a general feature of channels whose environment learns exactly nothing, and how it compares with more robust constructions~\cite{BOS12};
+\item investigating whether other inputs or noise models change the picture, and refining thresholds such as the non-convexity range;
+\item exploring connections with more recent zero-capacity channels.
+\end{itemize}
+We expect to lean towards analytical arguments, using numerical computation mainly to guide and check them. We will adjust the direction if a more interesting or more tractable question emerges as we go.
+
+\newpage
+% =====================================================================
+\section{Concluding remarks}\label{sec:conclusion}
+% =====================================================================
+The paper shows that two channels which cannot transmit quantum information on their own can do so together, by combining a channel that offers privacy without entanglement with one that offers a quantum link without any advantage over the environment. Working through it gave us a good picture of how quantum capacities differ from classical ones. Reproducing its example led to a sign correction and to observations about how finely tuned and noise-sensitive the example is, which we hope to explore further.
+
+
+% =====================================================================
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{2pt}
+
+\bibitem{SY08} G.~Smith and J.~Yard, ``Quantum communication with zero-capacity channels,'' \emph{Science} \textbf{321}, 1812 (2008); arXiv:0807.4935.
+
+\bibitem{SSW08} G.~Smith, J.~A.~Smolin, and A.~Winter, ``The quantum capacity with symmetric side channels,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{54}, 4208 (2008).
+
+\bibitem{HHHO05} K.~Horodecki, M.~Horodecki, P.~Horodecki, and J.~Oppenheim, ``Secure key from bound entanglement,'' \emph{Phys.\ Rev.\ Lett.} \textbf{94}, 160502 (2005).
+
+\bibitem{HPHH08} K.~Horodecki, \L.~Pankowski, M.~Horodecki, and P.~Horodecki, ``Low-dimensional bound entanglement with one-way distillable cryptographic key,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{54}, 2621 (2008).
+
+\bibitem{qitensor} D.~Stahlke, \texttt{qitensor}: ``Superactivation of channels by Smith + Yard'' (example in the library documentation), \url{http://stahlke.org/dan/qitensor/doc/examples/superactivation_smith_yard.html}.
+
+\bibitem{SSY11} G.~Smith, J.~A.~Smolin, and J.~Yard, ``Quantum communication with Gaussian channels of zero quantum capacity,'' \emph{Nature Photonics} \textbf{5}, 624 (2011).
+
+\bibitem{CCH11} T.~S.~Cubitt, J.~Chen, and A.~W.~Harrow, ``Superactivation of the asymptotic zero-error classical capacity of a quantum channel,'' \emph{IEEE Trans.\ Inf.\ Theory} \textbf{57}, 8114 (2011).
+
+\bibitem{Cubitt15} T.~Cubitt, D.~Elkouss, W.~Matthews, M.~Ozols, D.~P\'erez-Garc\'ia, and S.~Strelchuk, ``Unbounded number of channel uses may be required to detect quantum capacity,'' \emph{Nature Commun.} \textbf{6}, 6739 (2015).
+
+\bibitem{BOS12} F.~G.~S.~L.~Brand\~ao, J.~Oppenheim, and S.~Strelchuk, ``When does noise increase the quantum capacity?'' \emph{Phys.\ Rev.\ Lett.} \textbf{108}, 040501 (2012).
+
+\bibitem{ZW26a} C.~Zhu and X.~Wang, ``Quantum incapacity beyond no-cloning and PPT mechanisms,'' arXiv:2607.24693 (2026).
+
+\bibitem{ZW26b} C.~Zhu and X.~Wang, ``Private communication via zero-private-capacity quantum channels,'' arXiv:2609.10520 (2026).
+
+\bibitem{PBDW26} M.~Parentin, B.~Bergh, N.~Datta, and M.~M.~Wilde, ``Onset of superactivation of quantum capacity,'' arXiv:2604.27042 (2026).
+
+\end{thebibliography}
+\endgroup
+
+% =====================================================================
+\appendix
+\section{Errata and the corrected channel}\label{app:errata}
+% =====================================================================
+\begin{enumerate}[leftmargin=*]
+\item The second diagonal entry of $M_1$ should be negative (see \cref{sec:findings}).
+\item The private-information bound should read $1-h(q) = 1+q\log q+(1-q)\log(1-q)$.
+\end{enumerate}
+\noindent With $q = \tfrac{\sqrt2}{1+\sqrt2} = 2-\sqrt2$, $c = \cos\tfrac\pi8$ and $s = \sin\tfrac\pi8$, the corrected Kraus operators, acting on key $\otimes$ shield, are
+\begin{gather*}
+\sqrt{\tfrac q2}\,I\otimes\proj{0},\quad \sqrt{\tfrac q2}\,Z\otimes\proj{1},\quad \sqrt{\tfrac q4}\,Z\otimes Y,\quad \sqrt{\tfrac q4}\,I\otimes X,\\
+\sqrt{1-q}\,X\otimes\operatorname{diag}(c,s),\qquad \sqrt{1-q}\,Y\otimes\operatorname{diag}(s,-c).
+\end{gather*}
+
+% =====================================================================
+\section{Reproduction code}\label{app:code}
+% =====================================================================
+The program below, written in Python with NumPy and SciPy, produces every number reported in \cref{sec:findings,sec:plan}. Checks 1--9 cover the comparison in \cref{tab:M1}, the erasure-probability sweep, and the effect of purifying without orthogonal subspaces; check 10 gives the exact non-convexity term; checks 11 and 12 give the observations in \cref{sec:plan}, including \cref{tab:fragility}.
+
+\begin{lstlisting}[style=pystyle]
+"""
+Numerical reproduction of Smith & Yard, "Quantum Communication With Zero-Capacity Channels"
+(Science 321, 1812 (2008); arXiv:0807.4935), supporting material.
+
+Builds the 4-dimensional Horodecki channel N_H from its six Kraus operators and checks:
+  1. Kraus completeness
+  2. Choi state: positivity, PPT-ness, rank (minimal environment dimension)
+  3. Private information of the paper's ensemble, and the 1 - h(q) bound
+  4. Coherent information of N_H on random inputs (should never be > 0)
+  5. Direct computation of I_c(N_H (x) A_e, rho^{AC}) vs 1/2 [I(X;B) - I(X;E)]
+  6. Erasure-probability sweep: I_c = (1-eps) H(X|E) - eps H(X|B)
+  7. The "lazy" purification without disjoint supports
+  8. Non-convexity threshold p < I_c / (c + I_c)
+  9. A numerical search for better inputs rho^{AC}
+ 10. Exact two-copy non-convexity term I_c(N_H (x) N_H, rho^{AC})
+ 11. PPT test around (q, theta) = (2 - sqrt2, pi/8) in the family N_{q,theta}
+ 12. Depolarizing-noise sweep N_delta = (1 - delta) N_H + delta D
+Conventions: tensor order A1 (key) then A2 (shield); log base 2.
+"""
+import numpy as np
+from numpy.linalg import eigvalsh
+from scipy.optimize import minimize
+
+rng = np.random.default_rng(0)
+
+# ---------- basic objects ----------
+I2 = np.eye(2, dtype=complex)
+Xp = np.array([[0, 1], [1, 0]], dtype=complex)
+Yp = np.array([[0, -1j], [1j, 0]], dtype=complex)
+Zp = np.diag([1, -1]).astype(complex)
+P0 = np.diag([1, 0]).astype(complex)
+P1 = np.diag([0, 1]).astype(complex)
+
+
+def H(rho):
+    """von Neumann entropy in bits."""
+    w = eigvalsh((rho + rho.conj().T) / 2)
+    w = w[w > 1e-13]
+    return float(-(w * np.log2(w)).sum())
+
+
+def h(p):
+    return H(np.diag([p, 1 - p]))
+
+
+def ptrace(rho, dims, keep):
+    """Partial trace keeping subsystems in `keep` (list of indices)."""
+    n = len(dims)
+    r = rho.reshape(dims + dims)
+    for i in sorted([i for i in range(n) if i not in keep], reverse=True):
+        r = np.trace(r, axis1=i, axis2=i + r.ndim // 2)
+    d = int(np.prod([dims[i] for i in keep]))
+    return r.reshape(d, d)
+
+
+def apply(kraus, rho):
+    return sum(K @ rho @ K.conj().T for K in kraus)
+
+
+def complement(kraus, rho):
+    k = len(kraus)
+    return np.array([[np.trace(kraus[a] @ rho @ kraus[b].conj().T) for b in range(k)] for a in range(k)])
+
+
+# ---------- the paper's channel ----------
+s2 = np.sqrt(2)
+q = s2 / (1 + s2)
+M0 = 0.5 * np.diag([np.sqrt(2 + s2), np.sqrt(2 - s2)]).astype(complex)
+M1_PRINTED = 0.5 * np.diag([np.sqrt(2 - s2), np.sqrt(2 + s2)]).astype(complex)
+M1 = 0.5 * np.diag([np.sqrt(2 - s2), -np.sqrt(2 + s2)]).astype(complex)  # sign-corrected (see qitensor docs)
+KRAUS = [
+    np.sqrt(q / 2) * np.kron(I2, P0),
+    np.sqrt(q / 2) * np.kron(Zp, P1),
+    np.sqrt(q / 4) * np.kron(Zp, Yp),
+    np.sqrt(q / 4) * np.kron(I2, Xp),
+    np.sqrt(1 - q) * np.kron(Xp, M0),
+    np.sqrt(1 - q) * np.kron(Yp, M1),
+]
+dA, dE = 4, 6
+V_N = np.zeros((dA, dE, dA), dtype=complex)  # V_N[b, e, a]
+for k, K in enumerate(KRAUS):
+    V_N[:, k, :] = K
+
+
+def erasure_isometry(d):
+    """50% erasure: C (dim d) -> D (dim d+1) x F (dim d+1); index d is the erasure flag."""
+    V = np.zeros((d + 1, d + 1, d), dtype=complex)
+    for c in range(d):
+        V[c, d, c] += 1 / np.sqrt(2)
+        V[d, c, c] += 1 / np.sqrt(2)
+    return V
+
+
+print("=" * 70)
+print(f"q = sqrt2/(1+sqrt2) = {q:.6f}   (2 - sqrt2 = {2 - s2:.6f})")
+
+# 1. completeness
+comp = sum(K.conj().T @ K for K in KRAUS)
+print(f"[1] Kraus completeness error  ||sum K^dag K - I|| = {np.abs(comp - np.eye(4)).max():.2e}")
+
+# 2. Choi state
+J = np.zeros((16, 16), dtype=complex)
+for i in range(4):
+    for j in range(4):
+        Eij = np.zeros((4, 4), dtype=complex)
+        Eij[i, j] = 1
+        J += np.kron(Eij, apply(KRAUS, Eij)) / 4
+JTB = J.reshape(4, 4, 4, 4).transpose(0, 3, 2, 1).reshape(16, 16)
+ev, evTB = eigvalsh(J), eigvalsh(JTB)
+rankJ = int((ev > 1e-10).sum())
+print(f"[2] Choi: min eig = {ev.min():.2e}, min eig of partial transpose = {evTB.min():.2e}, rank = {rankJ}")
+print(f"    -> channel is {'PPT' if evTB.min() > -1e-10 else 'NOT PPT'}; minimal environment dimension = {rankJ}")
+print(f"    Choi entropy H(RB) = H(E) at max-mixed input = {H(J):.6f}")
+_Kp = KRAUS[:5] + [np.sqrt(1 - q) * np.kron(Yp, M1_PRINTED)]
+_Jp = sum(np.kron(np.eye(4)[:, [i]] @ np.eye(4)[[j], :], apply(_Kp, np.eye(4)[:, [i]] @ np.eye(4)[[j], :])) / 4
+          for i in range(4) for j in range(4))
+_ptp = eigvalsh(_Jp.reshape(4, 4, 4, 4).transpose(0, 3, 2, 1).reshape(16, 16)).min()
+print(f"    [as printed in the paper, M1 without minus sign: min eig of partial transpose = {_ptp:.4f} -> NOT PPT]")
+
+# 3. private information of the paper's ensemble
+rho_x = [np.kron(np.diag([1 - x, x]).astype(complex), I2 / 2) for x in (0, 1)]
+B_x = [apply(KRAUS, r) for r in rho_x]
+E_x = [complement(KRAUS, r) for r in rho_x]
+IXB = H((B_x[0] + B_x[1]) / 2) - (H(B_x[0]) + H(B_x[1])) / 2
+IXE = H((E_x[0] + E_x[1]) / 2) - (H(E_x[0]) + H(E_x[1])) / 2
+HXgB, HXgE = 1 - IXB, 1 - IXE
+priv = IXB - IXE
+key_bob = [ptrace(Bx, [2, 2], [0]).real.diagonal() for Bx in B_x]
+print(f"[3] Ensemble rho_x = |x><x| (x) I/2:")
+print(f"    Bob's key qubit (Z basis) for x=0: {key_bob[0]}, x=1: {key_bob[1]}   (BSC with flip 1-q = {1 - q:.6f})")
+print(f"    I(X;B) = {IXB:.6f}   I(X;E) = {IXE:.6f}")
+print(f"    H(X|B) = {HXgB:.6f}   H(X|E) = {HXgE:.6f}")
+print(f"    private info I(X;B)-I(X;E) = {priv:.6f}")
+print(f"    1 - h(q) = {1 - h(q):.6f}   (printed formula 1 + h(q) = {1 + h(q):.6f} -- typo)")
+
+# 4. coherent information of N_H alone on random inputs
+def Ic_single(rho):
+    return H(apply(KRAUS, rho)) - H(complement(KRAUS, rho))
+
+best = -np.inf
+for _ in range(20000):
+    r = int(rng.integers(1, 5))
+    G = rng.normal(size=(4, r)) + 1j * rng.normal(size=(4, r))
+    rho = G @ G.conj().T
+    rho /= np.trace(rho)
+    best = max(best, Ic_single(rho))
+print(f"[4] max I_c(N_H, rho) over 20000 random inputs = {best:.6f}   (I_c at I/4 = {Ic_single(np.eye(4) / 4):.6f})")
+
+# 5. direct computation for the combined channel
+def Ic_combined_from_pure(psi, d_ref, dC, eps=0.5):
+    """psi[r, a, c] pure state; A -> N_H, C -> erasure(eps). Returns H(Bob) - H(Eve)."""
+    out = np.einsum('bea,rac->rbec', V_N, psi)  # state on R B E C
+    rBC = np.einsum('rbec,rxey->bcxy', out, out.conj()).reshape(dA * dC, dA * dC)
+    rEC = np.einsum('rbec,rbfy->ecfy', out, out.conj()).reshape(dE * dC, dE * dC)
+    rB = np.einsum('rbec,rxec->bx', out, out.conj())
+    rE = np.einsum('rbec,rbfc->ef', out, out.conj())
+    return (1 - eps) * (H(rBC) - H(rE)) + eps * (H(rB) - H(rEC))
+
+
+psi = np.zeros((2, 4, 4), dtype=complex)  # [x, a=(a1,a2), c=(c1,c2)]
+for x in (0, 1):
+    for s in (0, 1):
+        psi[x, 2 * x + s, 2 * x + s] = 0.5  # (1/sqrt2) * (1/sqrt2) from phi+
+Ic_branch = Ic_combined_from_pure(psi, 2, 4)
+
+# fully explicit version with erasure Stinespring, as a check on the branch formula
+VE = erasure_isometry(4)
+full = np.einsum('bea,dfc,xac->xbedf', V_N, VE, psi)
+rBD = np.einsum('xbedf,xyezf->bdyz', full, full.conj()).reshape(20, 20)
+rEF = np.einsum('xbedf,xbgdh->efgh', full, full.conj()).reshape(30, 30)
+Ic_full = H(rBD) - H(rEF)
+print(f"[5] I_c(N_H (x) A_e, rho^AC): explicit Stinespring = {Ic_full:.6f}, branch formula = {Ic_branch:.6f}")
+print(f"    1/2 [I(X;B) - I(X;E)] = {priv / 2:.6f}    1/2 (1 - h(q)) = {(1 - h(q)) / 2:.6f}")
+
+# 6. erasure-probability sweep
+eps_star = HXgE / (HXgE + HXgB)
+print(f"[6] I_c(eps) = (1-eps) H(X|E) - eps H(X|B) > 0  iff  eps < {eps_star:.6f}")
+for e in (0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
+    print(f"    eps = {e:.2f}: formula = {(1 - e) * HXgE - e * HXgB:+.6f}, direct = {Ic_combined_from_pure(psi, 2, 4, e):+.6f}")
+
+# 7. lazy purification (drop C1; only C2 goes through a 2-dim erasure)
+psi_lazy = np.zeros((2, 4, 2), dtype=complex)
+for x in (0, 1):
+    for s in (0, 1):
+        psi_lazy[x, 2 * x + s, s] = 0.5
+print(f"[7] lazy purification (no disjoint supports): I_c = {Ic_combined_from_pure(psi_lazy, 2, 2):.6f}")
+
+# 8. non-convexity threshold
+for c, label in ((np.log2(6), "c = log2 6 (paper)"), (np.log2(rankJ), f"c = log2 {rankJ} (minimal env)")):
+    print(f"[8] {label}: p < I/(c+I) = {Ic_full / (c + Ic_full):.6f}")
+
+# 9. numerical search over inputs rho^{AC} (C four-dimensional, reference dim r)
+def neg_Ic(v, r):
+    z = v[: 16 * r] + 1j * v[16 * r:]
+    z /= np.linalg.norm(z)
+    return -Ic_combined_from_pure(z.reshape(r, 4, 4), r, 4)
+
+
+r = 4
+results = []
+seeds = [np.concatenate([np.pad(psi, ((0, r - 2), (0, 0), (0, 0))).ravel().real,
+                         np.pad(psi, ((0, r - 2), (0, 0), (0, 0))).ravel().imag])]
+seeds[0] = seeds[0] + 1e-3 * rng.normal(size=seeds[0].size)
+seeds += [rng.normal(size=32 * r) for _ in range(5)]
+for s in seeds:
+    res = minimize(neg_Ic, s, args=(r,), method="L-BFGS-B", options={"maxiter": 400})
+    results.append(-res.fun)
+print(f"[9] best I_c(N_H (x) A_e^(4)) found by local search (6 starts, reference dim {r}):")
+print("    " + ", ".join(f"{v:.6f}" for v in results))
+print(f"    best = {max(results):.6f}   vs paper's state {Ic_full:.6f}")
+# 10. exact two-copy non-convexity term I_c(N_H (x) N_H, rho^{AC})
+out_NH2 = np.einsum('bea,dfc,xac->xbedf', V_N, V_N, psi)
+rB_NH2 = np.einsum('xbedf,xyezf->bdyz', out_NH2, out_NH2.conj()).reshape(16, 16)
+rE_NH2 = np.einsum('xbedf,xbgdh->efgh', out_NH2, out_NH2.conj()).reshape(36, 36)
+Ic_NH2 = H(rB_NH2) - H(rE_NH2)
+p_exact = 2 * Ic_full / (2 * Ic_full - Ic_NH2)
+print(f"[10] exact I_c(N_H (x) N_H, rho^AC) = {Ic_NH2:.6f}  ->  non-convexity for p < {p_exact:.6f}")
+
+
+# 11. family N_{q,theta}: M0 = diag(cos, sin), M1 = diag(sin, -cos); paper: (2 - sqrt2, pi/8)
+def min_pt_eig(q_val, th):
+    c, s = np.cos(th), np.sin(th)
+    Ks = [
+        np.sqrt(q_val / 2) * np.kron(I2, P0),
+        np.sqrt(q_val / 2) * np.kron(Zp, P1),
+        np.sqrt(q_val / 4) * np.kron(Zp, Yp),
+        np.sqrt(q_val / 4) * np.kron(I2, Xp),
+        np.sqrt(1 - q_val) * np.kron(Xp, np.diag([c, s]).astype(complex)),
+        np.sqrt(1 - q_val) * np.kron(Yp, np.diag([s, -c]).astype(complex)),
+    ]
+    J_fam = sum(np.kron(np.eye(4)[:, [i]] @ np.eye(4)[[j], :],
+                        apply(Ks, np.eye(4)[:, [i]] @ np.eye(4)[[j], :])) / 4
+                for i in range(4) for j in range(4))
+    return eigvalsh(J_fam.reshape(4, 4, 4, 4).transpose(0, 3, 2, 1).reshape(16, 16)).min()
+
+
+th0 = np.pi / 8
+print("[11] min eig of J^TB when perturbing (q, theta) around (2 - sqrt2, pi/8):")
+for dq, dth in ((0, 0), (1e-3, 0), (-1e-3, 0), (0, 1e-3), (0, -1e-3)):
+    print(f"     dq = {dq:+.0e}, dtheta = {dth:+.0e}: {min_pt_eig(q + dq, th0 + dth):+.2e}")
+
+# 12. depolarizing noise N_delta = (1 - delta) N_H + delta D; Eve holds the full environment
+D_KRAUS = [np.kron(Pa, Pb) / 4 for Pa in (I2, Xp, Yp, Zp) for Pb in (I2, Xp, Yp, Zp)]
+print("[12] depolarizing-noise sweep (paper's ensemble):")
+for delta in (0.0, 0.002, 0.005, 0.010):
+    K_noisy = [np.sqrt(1 - delta) * K for K in KRAUS] + [np.sqrt(delta) * K for K in D_KRAUS]
+    Bx_d = [apply(K_noisy, r) for r in rho_x]
+    Ex_d = [complement(K_noisy, r) for r in rho_x]
+    ixb = H((Bx_d[0] + Bx_d[1]) / 2) - (H(Bx_d[0]) + H(Bx_d[1])) / 2
+    ixe = H((Ex_d[0] + Ex_d[1]) / 2) - (H(Ex_d[0]) + H(Ex_d[1])) / 2
+    print(f"     delta = {delta:.3f}: I(X;B) = {ixb:.6f}, I(X;E) = {ixe:.6f}, "
+          f"1/2[I(X;B)-I(X;E)] = {(ixb - ixe) / 2:+.6f}")
+print("=" * 70)
+\end{lstlisting}
+
+\end{document}

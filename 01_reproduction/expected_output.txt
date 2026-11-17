@@ -1,0 +1,42 @@
+======================================================================
+q = sqrt2/(1+sqrt2) = 0.585786   (2 - sqrt2 = 0.585786)
+[1] Kraus completeness error  ||sum K^dag K - I|| = 1.11e-16
+[2] Choi: min eig = 0.00e+00, min eig of partial transpose = -8.68e-17, rank = 6
+    -> channel is PPT; minimal environment dimension = 6
+    Choi entropy H(RB) = H(E) at max-mixed input = 2.564447
+    [as printed in the paper, M1 without minus sign: min eig of partial transpose = -0.0732 -> NOT PPT]
+[3] Ensemble rho_x = |x><x| (x) I/2:
+    Bob's key qubit (Z basis) for x=0: [0.58578644 0.41421356], x=1: [0.41421356 0.58578644]   (BSC with flip 1-q = 0.414214)
+    I(X;B) = 0.021340   I(X;E) = 0.000000
+    H(X|B) = 0.978660   H(X|E) = 1.000000
+    private info I(X;B)-I(X;E) = 0.021340
+    1 - h(q) = 0.021340   (printed formula 1 + h(q) = 1.978660 -- typo)
+[4] max I_c(N_H, rho) over 20000 random inputs = 0.000000   (I_c at I/4 = -0.564447)
+[5] I_c(N_H (x) A_e, rho^AC): explicit Stinespring = 0.010670, branch formula = 0.010670
+    1/2 [I(X;B) - I(X;E)] = 0.010670    1/2 (1 - h(q)) = 0.010670
+[6] I_c(eps) = (1-eps) H(X|E) - eps H(X|B) > 0  iff  eps < 0.505393
+    eps = 0.50: formula = +0.010670, direct = +0.010670
+    eps = 0.60: formula = -0.187196, direct = -0.187196
+    eps = 0.70: formula = -0.385062, direct = -0.385062
+    eps = 0.80: formula = -0.582928, direct = -0.582928
+    eps = 0.90: formula = -0.780794, direct = -0.780794
+    eps = 0.95: formula = -0.879727, direct = -0.879727
+[7] lazy purification (no disjoint supports): I_c = -0.197402
+[8] c = log2 6 (paper): p < I/(c+I) = 0.004111
+[8] c = log2 6 (minimal env): p < I/(c+I) = 0.004111
+[9] best I_c(N_H (x) A_e^(4)) found by local search (6 starts, reference dim 4):
+    0.010670, -0.000002, 0.010669, 0.010669, -0.000000, 0.010668
+    best = 0.010670   vs paper's state 0.010670
+[10] exact I_c(N_H (x) N_H, rho^AC) = -0.463167  ->  non-convexity for p < 0.044045
+[11] min eig of J^TB when perturbing (q, theta) around (2 - sqrt2, pi/8):
+     dq = +0e+00, dtheta = +0e+00: -9.77e-17
+     dq = +1e-03, dtheta = +0e+00: -4.27e-04
+     dq = -1e-03, dtheta = +0e+00: -3.02e-04
+     dq = +0e+00, dtheta = +1e-03: -1.46e-04
+     dq = +0e+00, dtheta = -1e-03: -1.46e-04
+[12] depolarizing-noise sweep (paper's ensemble):
+     delta = 0.000: I(X;B) = 0.021340, I(X;E) = 0.000000, 1/2[I(X;B)-I(X;E)] = +0.010670
+     delta = 0.002: I(X;B) = 0.021254, I(X;E) = 0.009352, 1/2[I(X;B)-I(X;E)] = +0.005951
+     delta = 0.005: I(X;B) = 0.021126, I(X;E) = 0.020897, 1/2[I(X;B)-I(X;E)] = +0.000114
+     delta = 0.010: I(X;B) = 0.020913, I(X;E) = 0.038033, 1/2[I(X;B)-I(X;E)] = -0.008560
+======================================================================

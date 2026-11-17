@@ -1,0 +1,24 @@
+# Roadmap
+
+The follow-up work promised in Section 6 of the intermediate report, broken
+into steps. Each step gets its own folder with code and a README. Steps may be
+reordered or replaced if something more interesting comes up.
+
+Status legend: ✅ done · 🔄 in progress · ⬜ not started
+
+| Step | Folder | Question | Status |
+|---|---|---|---|
+| 0 | `01_reproduction/` | Set up the repository; reproduce every number in the paper | ✅ |
+| 1 | `02_ppt_structure/` | **Why is the example PPT?** Closed-form spectrum of the partial transpose for the family N_{q,θ}; is the paper's channel an isolated PPT point, and where does q = 2 − √2 come from? | ⬜ |
+| 2 | `03_beyond_the_family/` | **Is there slack anywhere?** In larger families of key/shield channels, is there a region that is strictly PPT and still has positive private information? | ⬜ |
+| 3 | `04_noise_fragility/` | **Why is superactivation so fragile?** Small-δ asymptotics of I(X;B) and I(X;E) under depolarizing noise; is the growth of I(X;E) really δ log(1/δ)? | ⬜ |
+| 4 | `05_noise_models/` | **Other noise and other inputs.** Noise before/after the channel (depolarizing, dephasing, amplitude damping) and on key vs shield; does re-optimising the ensemble restore robustness? Is fragility generic for channels where the environment learns exactly nothing? | ⬜ |
+| 5 | `06_thresholds/` | **Sharper thresholds.** Optimise inputs to widen the non-convexity range (p < 0.044) and the erasure window (ε < 0.5054) | ⬜ |
+| 6 | `07_recent_channels/` | **Stretch:** connections with recently proposed zero-capacity channels | ⬜ |
+| 7 | `report/` | Final report | ⬜ |
+
+## Working rules
+
+- Every number that goes into a report must be produced by a script in this repository.
+- Each folder's README says what each script computes and which report section uses it.
+- Analytical results are written up in the step's folder (`notes.md`) and checked numerically.
